@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chanchal Shrivastava | Software Engineer & AI Engineering</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090b1a',
+              900: '#0d1026',
+              850: '#111530',
+              800: '#161b3d',
+              700: '#1e2552',
+            },
+            accent: {
+              DEFAULT: '#7C69EF',
+              light: '#8B7AFF',
+              glow: 'rgba(124, 105, 239, 0.35)',
+              dim: 'rgba(124, 105, 239, 0.14)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #090b1a;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Hero & Section Gradients */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 65% 60% at 15% 20%, rgba(124, 105, 239, 0.18), transparent 60%),
+        radial-gradient(ellipse 50% 50% at 85% 35%, rgba(139, 122, 255, 0.14), transparent 65%),
+        linear-gradient(180deg, #0b0e21 0%, #090b1a 100%);
+    }
+
+    .purple-text-gradient {
+      background: linear-gradient(135deg, #a799ff 0%, #7C69EF 55%, #6552e8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-nav {
+      background: rgba(9, 11, 26, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(139, 122, 255, 0.12);
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 27, 61, 0.72) 0%, rgba(13, 16, 38, 0.85) 100%);
+      border: 1px solid rgba(139, 122, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 122, 255, 0.42);
+      box-shadow: 0 14px 35px -12px rgba(124, 105, 239, 0.25);
+    }
+
+    /* Active nav underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #7C69EF, #a799ff);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Portrait ambient glow */
+    .portrait-frame {
+      background: radial-gradient(circle at 50% 35%, rgba(124, 105, 239, 0.28), rgba(13, 16, 38, 0.95) 70%);
+      border: 1px solid rgba(139, 122, 255, 0.28);
+      box-shadow: 0 25px 60px -15px rgba(124, 105, 239, 0.28);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print styling for Resume Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumePrintArea,
+      #resumePrintArea * {
+        visibility: visible;
+      }
+      #resumePrintArea {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 32px !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent/30 selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Left: Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-accent/15 border border-accent/30 text-accent-light group-hover:bg-accent/25 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3m-4-9l-2 12" />
+          </svg>
+        </span>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+          Chanchal Shrivastava
+        </span>
+      </a>
+
+      <!-- Center: Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#home" class="nav-link active text-white hover:text-white">Home</a>
+        <a href="#about" class="nav-link hover:text-white">About</a>
+        <a href="#skills" class="nav-link hover:text-white">Skills</a>
+        <a href="#experience" class="nav-link hover:text-white">Experience</a>
+        <a href="#projects" class="nav-link hover:text-white">Projects</a>
+        <a href="#education" class="nav-link hover:text-white">Education</a>
+        <a href="#contact" class="nav-link hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Right: LinkedIn Button + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.linkedin.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/50 bg-accent/10 hover:bg-accent/20 text-sm font-medium text-white transition"
+        >
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-[#0A66C2] text-white text-[11px] font-bold">in</span>
+          LinkedIn
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          aria-label="Toggle Menu"
+          class="lg:hidden p-2 rounded-xl border border-slate-700/80 bg-navy-850/80 text-slate-200 hover:text-white hover:border-accent/50 transition"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800/80 bg-navy-950/95 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-accent/15">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white">Skills</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white">Experience</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white">Projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navy-800 hover:text-white">Contact</a>
+      <a
+        href="https://www.linkedin.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-accent/50 bg-accent/15 text-sm font-medium text-white"
+      >
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-[#0A66C2] text-white text-[11px] font-bold">in</span>
+        LinkedIn
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+      <!-- Subtle decorative glow orb -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-accent/20 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <p class="font-display text-2xl sm:text-3xl font-light text-slate-200 tracking-tight">
+              Hello, I’m
+            </p>
+            <h1 class="font-display text-4xl sm:text-6xl xl:text-[64px] font-extrabold tracking-tight leading-[1.08]">
+              <span class="text-white">Chanchal</span>
+              <span class="purple-text-gradient"> Shrivastava</span>
+            </h1>
+
+            <p class="text-lg sm:text-2xl font-medium text-slate-200">
+              Software Engineer <span class="text-accent-light mx-1">|</span> AI Engineering <span class="text-accent-light mx-1">|</span> Python
+            </p>
+
+            <p class="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+              Building intelligent and scalable solutions with modern technologies. Passionate about AI, data and creating impactful products.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                id="openResumeModalBtn"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#7C69EF] to-[#8B7AFF] hover:from-[#6d59e8] hover:to-[#7C69EF] text-white font-semibold text-sm shadow-lg shadow-accent/30 transition transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                </svg>
+                Download Resume
+              </button>
+
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-slate-400/50 hover:border-accent-light bg-transparent hover:bg-accent/10 text-white font-medium text-sm transition"
+              >
+                View Projects
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Quick Contact Row -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 text-xs sm:text-sm text-slate-300">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-accent-light shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/>
+                </svg>
+                <span>Bangalore</span>
+              </div>
+              <a href="tel:+918602573762" class="flex items-center gap-2 hover:text-white transition">
+                <svg class="w-4 h-4 text-accent-light shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.59a1 1 0 01-.25 1.01l-2.2 2.19z"/>
+                </svg>
+                <span>+91 8602573762</span>
+              </a>
+              <a href="mailto:Chanchalshrivastava116@gmail.com" class="flex items-center gap-2 hover:text-white transition">
+                <svg class="w-4 h-4 text-accent-light shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>Chanchalshrivastava116@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Stylish Portrait Slot with Optional Upload Preview -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
+            <div class="relative w-full max-w-sm sm:max-w-md">
+              <div class="portrait-frame relative aspect-[4/4.4] rounded-3xl overflow-hidden flex items-center justify-center">
+                <!-- Ambient backdrop glow -->
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-accent/10 z-10"></div>
+
+                <!-- Default Placeholder Illustration -->
+                           <img src="profile.jpg" alt="Chanchal Shrivastava" class="w-md h-md object-cover object-top rounded-2xl z-10"/>
+
+                <!-- Uploaded Image Preview -->
+                <img
+                  id="portraitPreview"
+                  alt="Chanchal Shrivastava Portrait"
+                  class="hidden w-full h-full object-cover object-top"
+                />
+
+                <!-- Upload Photo Button Overlay -->
+                <label
+                  for="portraitUploadInput"
+                  class="z-20 absolute bottom-4 right-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-950/85 hover:bg-accent/90 border border-accent/40 text-xs font-medium text-white backdrop-blur-md cursor-pointer transition shadow-lg"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16l4-4a2 2 0 012.828 0L15 17m-2-2l1.586-1.586a2 2 0 012.828 0L21 18M7 10h.01M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  Upload Photo
+                </label>
+                <input id="portraitUploadInput" type="file" accept="image/*" class="hidden" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 sm:py-20 bg-navy-900/55 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+          <!-- Left: Professional Summary -->
+          <div class="lg:col-span-7 lg:pr-10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-0.5 bg-accent-light rounded-full"></span>
+              <span class="text-sm font-semibold text-accent-light tracking-wide">About Me</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">
+              Professional Summary
+            </h2>
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Software Engineer with nearly 3 years of experience building data-driven applications for healthcare and e-commerce. Skilled in Python, SQL, Node.js and MongoDB, with Claude AI in the current toolkit. Seeking an AI Engineer role to apply strong software engineering, data handling and testing skills to building AI-powered products.
+            </p>
+          </div>
+
+          <!-- Right: Career Break -->
+          <div class="lg:col-span-5 lg:border-l lg:border-accent/40 lg:pl-10">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent/15 text-accent-light">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M10 4h4a2 2 0 012 2v1h4a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h4V6a2 2 0 012-2zm0 3h4V6h-4v1z"/>
+                </svg>
+              </span>
+              <h3 class="font-display text-xl font-bold text-accent-light">Career Break</h3>
+            </div>
+            <p class="text-lg sm:text-xl font-bold text-white mb-2">
+              2024 – 2026 <span class="text-sm font-normal text-slate-300 ml-1">(2 Years)</span>
+            </p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-1.5">
+              Career gap for personal reasons.
+            </p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Back to work with renewed focus on building a strong career in AI &amp; Tech.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-0.5 bg-accent-light rounded-full"></span>
+              <span class="text-sm font-semibold text-accent-light tracking-wide">Stack &amp; Expertise</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Technical Skills</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="skillFilters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="skill-tab active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent text-white transition cursor-pointer">
+              All
+            </button>
+            <button data-filter="ai-data" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-800 text-slate-300 border border-slate-700/80 hover:border-accent/50 hover:text-white transition cursor-pointer">
+              AI &amp; Data
+            </button>
+            <button data-filter="frontend" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-800 text-slate-300 border border-slate-700/80 hover:border-accent/50 hover:text-white transition cursor-pointer">
+              Frontend
+            </button>
+            <button data-filter="backend" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-800 text-slate-300 border border-slate-700/80 hover:border-accent/50 hover:text-white transition cursor-pointer">
+              Backend
+            </button>
+            <button data-filter="db-tools" class="skill-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy-800 text-slate-300 border border-slate-700/80 hover:border-accent/50 hover:text-white transition cursor-pointer">
+              Databases &amp; Tools
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Cards Grid -->
+        <div id="skillsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-3.5">
+          <!-- Python -->
+          <div data-category="ai-data backend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9">
+                <path fill="#3776AB" d="M11.9 2C7.4 2 7.7 4 7.7 4v2.1h4.4v.6H5.9S3 6.4 3 10.9s2.5 4.4 2.5 4.4H7v-2.1s-.1-2.5 2.5-2.5h4.2s2.4 0 2.4-2.3V4.5S16.5 2 11.9 2zm-2.3 1.5a.8.8 0 110 1.6.8.8 0 010-1.6z"/>
+                <path fill="#FFD43B" d="M12.1 22c4.5 0 4.2-2 4.2-2v-2.1h-4.4v-.6h6.2s2.9.3 2.9-4.2-2.5-4.4-2.5-4.4H17v2.1s.1 2.5-2.5 2.5h-4.2s-2.4 0-2.4 2.3v3.9S7.5 22 12.1 22zm2.3-1.5a.8.8 0 110-1.6.8.8 0 010 1.6z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">Python</span>
+          </div>
+
+          <!-- SQL -->
+          <div data-category="ai-data db-tools" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9" fill="none">
+                <ellipse cx="12" cy="5.5" rx="7" ry="3" fill="#38BDF8"/>
+                <path d="M5 5.5v5c0 1.66 3.13 3 7 3s7-1.34 7-3v-5" stroke="#0EA5E9" stroke-width="1.5" fill="#0284C7"/>
+                <path d="M5 10.5v5c0 1.66 3.13 3 7 3s7-1.34 7-3v-5" stroke="#38BDF8" stroke-width="1.5" fill="#0369A1"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">SQL</span>
+          </div>
+
+          <!-- JavaScript -->
+          <div data-category="frontend backend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 rounded-lg bg-[#F7DF1E] flex items-end justify-end p-1.5">
+              <span class="font-display font-extrabold text-[#111827] text-sm leading-none">JS</span>
+            </div>
+            <span class="text-xs font-medium text-slate-200">JavaScript</span>
+          </div>
+
+          <!-- TypeScript -->
+          <div data-category="frontend backend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 rounded-lg bg-[#3178C6] flex items-end justify-end p-1.5">
+              <span class="font-display font-extrabold text-white text-sm leading-none">TS</span>
+            </div>
+            <span class="text-xs font-medium text-slate-200">TypeScript</span>
+          </div>
+
+          <!-- Node.js -->
+          <div data-category="backend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9">
+                <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="#68A063" stroke-width="2"/>
+                <text x="12" y="15" text-anchor="middle" fill="#8CC84B" font-size="8" font-weight="700" font-family="sans-serif">JS</text>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">Node.js</span>
+          </div>
+
+          <!-- React -->
+          <div data-category="frontend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9" fill="none" stroke="#61DAFB" stroke-width="1.4">
+                <circle cx="12" cy="12" r="2" fill="#61DAFB"/>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6"/>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">React</span>
+          </div>
+
+          <!-- Angular -->
+          <div data-category="frontend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9">
+                <path fill="#DD0031" d="M12 2L3 5.2l1.4 12L12 22l7.6-4.8 1.4-12L12 2z"/>
+                <path fill="#FFFFFF" d="M12 5.4l-4.5 10h1.8l.9-2.2h3.6l.9 2.2h1.8L12 5.4zm-1.1 6.2L12 8.7l1.1 2.9h-2.2z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">Angular</span>
+          </div>
+
+          <!-- MongoDB -->
+          <div data-category="db-tools backend" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9">
+                <path fill="#47A248" d="M12 2s5.5 5.4 5.5 11.4c0 3.7-2.4 6.7-5 7.4V22h-1v-1.2c-2.6-.7-5-3.7-5-7.4C6.5 7.4 12 2 12 2z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">MongoDB</span>
+          </div>
+
+          <!-- Claude AI -->
+          <div data-category="ai-data" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-9 h-9" stroke="#D97757" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="3" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>
+                <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200">Claude AI</span>
+          </div>
+
+          <!-- Tools & Testing -->
+          <div data-category="db-tools" class="skill-card glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2.5" title="Git, Postman, VS Code, Jasmine, Karma">
+            <div class="w-10 h-10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-8 h-8 fill-white">
+                <path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/>
+              </svg>
+            </div>
+            <span class="text-xs font-medium text-slate-200 leading-tight">Tools &amp; Test</span>
+          </div>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-400">
+          <span class="text-accent-light font-medium">Tools &amp; Testing:</span> Git, Postman, VS Code, Jasmine, Karma &nbsp;•&nbsp;
+          <span class="text-accent-light font-medium">Web &amp; Backend:</span> Express.js, HTML, CSS, Bootstrap
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 sm:py-20 bg-navy-900/45 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex items-center gap-3 mb-10">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent/15 text-accent-light">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M10 4h4a2 2 0 012 2v1h4a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h4V6a2 2 0 012-2zm0 3h4V6h-4v1z"/>
+            </svg>
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Professional Experience</h2>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative pl-6 sm:pl-9 border-l-2 border-accent/45 space-y-10">
+          <!-- Job 1 -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-4 h-4 rounded-full bg-accent-light ring-4 ring-navy-950"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+                Software Engineer, <span class="text-slate-200 font-semibold">Akana Services Pvt. Ltd. (Client: Infosys)</span>
+              </h3>
+              <span class="text-xs sm:text-sm font-medium text-accent-light bg-accent/10 border border-accent/25 px-3 py-1 rounded-full w-fit">
+                May 2024 – June 2024
+              </span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-slate-300 list-disc list-inside marker:text-accent-light">
+              <li>Designed and developed a shopping cart module, increasing conversion rates by <strong class="text-white">20%</strong>.</li>
+              <li>Migrated existing applications to Angular, improving page load times by <strong class="text-white">25%</strong>.</li>
+              <li>Improved application speed by <strong class="text-white">35%</strong> using lazy loading and code splitting.</li>
+            </ul>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-4 h-4 rounded-full bg-accent ring-4 ring-navy-950"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+                Software Engineer, <span class="text-slate-200 font-semibold">CitiusTech Healthcare Pvt. Ltd.</span>
+              </h3>
+              <span class="text-xs sm:text-sm font-medium text-accent-light bg-accent/10 border border-accent/25 px-3 py-1 rounded-full w-fit">
+                August 2021 – March 2023
+              </span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-slate-300 list-disc list-inside marker:text-accent-light">
+              <li>Refactored and optimized legacy code, improving application performance by <strong class="text-white">20%</strong>.</li>
+              <li>Helped develop new product features and updates, leading to a <strong class="text-white">15%</strong> increase in user retention.</li>
+              <li>Worked with UX/UI designers to improve usability, driving a <strong class="text-white">10%</strong> increase in user satisfaction.</li>
+            </ul>
+          </div>
+
+          <!-- Job 3 -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-4 h-4 rounded-full bg-accent ring-4 ring-navy-950"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+                Associate Software Engineer, <span class="text-slate-200 font-semibold">Ahex Technology</span>
+              </h3>
+              <span class="text-xs sm:text-sm font-medium text-accent-light bg-accent/10 border border-accent/25 px-3 py-1 rounded-full w-fit">
+                July 2019 – July 2020
+              </span>
+            </div>
+            <ul class="space-y-2 text-sm sm:text-base text-slate-300 list-disc list-inside marker:text-accent-light">
+              <li>Tested and troubleshot web applications, reducing reported bugs by <strong class="text-white">15%</strong>.</li>
+              <li>Assisted in developing Angular components, improving module loading times by <strong class="text-white">10%</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Engineering Highlights Strip -->
+        <div class="mt-14">
+          <h3 class="font-display text-lg font-bold text-white mb-5 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-light"></span>
+            Engineering Highlights
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-accent-light font-display font-bold text-2xl mb-1">60% ↓</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Introduced automated testing with Jasmine and Karma, reducing production bugs and issues by 60%.
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-accent-light font-display font-bold text-lg mb-1">AOT &amp; Tree-Shaking</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Reduced load times using AOT compilation and tree-shaking across production builds.
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <p class="text-accent-light font-display font-bold text-lg mb-1">Reusable Architecture</p>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Built reusable modules and services to improve application structure and maintainability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-8 h-0.5 bg-accent-light rounded-full"></span>
+          <span class="text-sm font-semibold text-accent-light tracking-wide">Featured Work</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-10">Projects</h2>
+
+        <!-- 2x2 Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Project 1 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold text-white">Call Management System</h3>
+                <span class="w-9 h-9 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center">
+                  <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Worked on an integrated eligibility system for Ohio state citizens, supporting call details and user data.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Python</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">SQL</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">React</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">HTML</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">CSS</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold text-white">IBC Healthcare</h3>
+                <span class="w-9 h-9 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center">
+                  <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Worked on a data security and service application covering patient, physician, availability and healthcare service information.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Node.js</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Express.js</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Angular</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold text-white">Covax Healthcare</h3>
+                <span class="w-9 h-9 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center">
+                  <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Worked on a data records application for checking the vaccination status of US citizens.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Node.js</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Express.js</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">React</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-xl font-bold text-white">FCA E-commerce</h3>
+                <span class="w-9 h-9 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center">
+                  <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Worked on a vehicle information application with customer, user and tire details.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Node.js</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Express.js</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">MongoDB</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-accent/15 text-accent-light border border-accent/25">Angular</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Achievements Section -->
+    <section id="education" class="py-16 sm:py-20 bg-navy-900/55 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- Education -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent/15 text-accent-light">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                  <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+                </svg>
+              </span>
+              <h2 class="font-display text-2xl font-bold text-accent-light">Education</h2>
+            </div>
+
+            <div class="space-y-5">
+              <div class="glass-card rounded-2xl p-5">
+                <h3 class="font-display font-bold text-white text-lg">Master of Computer Applications</h3>
+                <p class="text-sm text-slate-300 mt-1">Oriental Institute of Science and Technology, Bhopal</p>
+                <p class="text-xs font-medium text-accent-light mt-2">July 2016 – June 2018</p>
+              </div>
+              <div class="glass-card rounded-2xl p-5">
+                <h3 class="font-display font-bold text-white text-lg">Bachelor of Computer Applications</h3>
+                <p class="text-sm text-slate-300 mt-1">Sam Girls College, Bhopal</p>
+                <p class="text-xs font-medium text-accent-light mt-2">July 2013 – June 2016</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements & Languages -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent/15 text-accent-light">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </span>
+              <h2 class="font-display text-2xl font-bold text-accent-light">Achievements &amp; Languages</h2>
+            </div>
+
+            <div class="space-y-5">
+              <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-accent/20 text-accent-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-white text-lg">Employee of the Month</h3>
+                  <p class="text-sm text-slate-300 mt-1">Recognized at Ahex Technology for consistent engineering impact and delivery.</p>
+                </div>
+              </div>
+
+              <div class="glass-card rounded-2xl p-5">
+                <h3 class="font-display font-bold text-white text-lg mb-3">Languages</h3>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-accent/15 text-accent-light border border-accent/30">English</span>
+                  <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-accent/15 text-accent-light border border-accent/30">Hindi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-8 h-0.5 bg-accent-light rounded-full"></span>
+                <span class="text-sm font-semibold text-accent-light tracking-wide">Get in Touch</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Let’s Connect</h2>
+              <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+                Open to AI Engineer and Software Engineering opportunities. Feel free to reach out for collaborations, interviews, or tech discussions.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/>
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs text-slate-400">Location</p>
+                  <p class="text-sm font-medium text-white">Bangalore, India</p>
+                </div>
+              </div>
+
+              <a href="tel:+918602573762" class="glass-card rounded-2xl p-4 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.59a1 1 0 01-.25 1.01l-2.2 2.19z"/>
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs text-slate-400">Phone</p>
+                  <p class="text-sm font-medium text-white">+91 8602573762</p>
+                </div>
+              </a>
+
+              <a href="mailto:Chanchalshrivastava116@gmail.com" class="glass-card rounded-2xl p-4 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-accent/15 text-accent-light flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs text-slate-400">Email</p>
+                  <p class="text-sm font-medium text-white truncate">Chanchalshrivastava116@gmail.com</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5" novalidate>
+              <div>
+                <label for="contactName" class="block text-sm font-medium text-slate-200 mb-1.5">Name</label>
+                <input
+                  id="contactName"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700/80 focus:border-accent-light focus:outline-none text-white placeholder-slate-500 text-sm transition"
+                />
+              </div>
+
+              <div>
+                <label for="contactEmail" class="block text-sm font-medium text-slate-200 mb-1.5">Email</label>
+                <input
+                  id="contactEmail"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700/80 focus:border-accent-light focus:outline-none text-white placeholder-slate-500 text-sm transition"
+                />
+              </div>
+
+              <div>
+                <label for="contactMessage" class="block text-sm font-medium text-slate-200 mb-1.5">Message</label>
+                <textarea
+                  id="contactMessage"
+                  rows="4"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700/80 focus:border-accent-light focus:outline-none text-white placeholder-slate-500 text-sm transition resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#7C69EF] to-[#8B7AFF] hover:from-[#6d59e8] hover:to-[#7C69EF] text-white font-semibold text-sm shadow-lg shadow-accent/30 transition cursor-pointer"
+              >
+                Send Message
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-navy-950 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <p>© 2026 Chanchal Shrivastava. All rights reserved.</p>
+      <p>Software Engineer <span class="text-accent-light">•</span> AI Engineering <span class="text-accent-light">•</span> Python</p>
+    </div>
+  </footer>
+
+  <!-- Printable Resume Modal -->
+  <div id="resumeModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="resumePrintArea" class="bg-navy-900 border border-accent/30 rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-700/70 pb-4 mb-5">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-white">Chanchal Shrivastava</h3>
+          <p class="text-sm text-accent-light font-medium mt-0.5">Software Engineer | AI Engineering | Python</p>
+          <p class="text-xs text-slate-400 mt-1">Bangalore | +91 8602573762 | Chanchalshrivastava116@gmail.com</p>
+        </div>
+        <button id="closeResumeModalBtn" class="no-print p-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white cursor-pointer" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+        <div>
+          <h4 class="font-display font-bold text-white mb-1">Summary</h4>
+          <p>Software Engineer with nearly 3 years of experience building data-driven applications for healthcare and e-commerce. Skilled in Python, SQL, Node.js and MongoDB, with Claude AI in the current toolkit. Seeking an AI Engineer role to apply strong software engineering, data handling and testing skills to building AI-powered products.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-white mb-1">Technical Skills</h4>
+          <p>Claude AI • Python, JavaScript, TypeScript, SQL • Node.js, Express.js • MongoDB • React, Angular 11+, HTML, CSS, Bootstrap • Git, Postman, VS Code, Jasmine, Karma</p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-white mb-1">Experience</h4>
+          <ul class="space-y-2 list-disc list-inside">
+            <li><strong class="text-white">Software Engineer, Akana Services Pvt. Ltd. (Client: Infosys)</strong> (May 2024 – June 2024) — Shopping cart module (+20% conversion), Angular migration (+25% load speed), lazy loading/code splitting (+35% speed).</li>
+            <li><strong class="text-white">Software Engineer, CitiusTech Healthcare Pvt. Ltd.</strong> (Aug 2021 – Mar 2023) — Legacy refactoring (+20% performance), feature development (+15% retention), UX/UI improvements (+10% satisfaction).</li>
+            <li><strong class="text-white">Associate Software Engineer, Ahex Technology</strong> (July 2019 – July 2020) — Testing/troubleshooting (-15% bugs), Angular components (+10% load speed).</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-white mb-1">Education</h4>
+          <p>MCA — Oriental Institute of Science and Technology, Bhopal (2016–2018)</p>
+          <p>BCA — Sam Girls College, Bhopal (2013–2016)</p>
+        </div>
+      </div>
+
+      <div class="no-print flex flex-wrap justify-end gap-3 mt-6 pt-4 border-t border-slate-700/70">
+        <button id="printResumeBtn" class="px-5 py-2.5 rounded-full bg-accent hover:bg-accent-light text-white text-sm font-semibold transition cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-2xl bg-navy-800 border border-accent/45 text-white text-sm shadow-2xl flex items-center gap-2.5"
+  >
+    <span id="toastIcon" class="text-accent-light font-bold">✓</span>
+    <span id="toastMessage">Message sent successfully!</span>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Portrait photo upload preview
+    const portraitUploadInput = document.getElementById('portraitUploadInput');
+    const portraitPreview = document.getElementById('portraitPreview');
+    const portraitPlaceholder = document.getElementById('portraitPlaceholder');
+    portraitUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        portraitPreview.src = event.target.result;
+        portraitPreview.classList.remove('hidden');
+        portraitPlaceholder.classList.add('hidden');
+        showToast('Portrait preview updated!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Skill category filter tabs
+    const skillTabs = document.querySelectorAll('.skill-tab');
+    const skillCards = document.querySelectorAll('.skill-card');
+    skillTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        skillTabs.forEach(t => {
+          t.classList.remove('bg-accent', 'text-white');
+          t.classList.add('bg-navy-800', 'text-slate-300', 'border', 'border-slate-700/80');
+        });
+        tab.classList.add('bg-accent', 'text-white');
+        tab.classList.remove('bg-navy-800', 'text-slate-300', 'border', 'border-slate-700/80');
+
+        skillCards.forEach(card => {
+          const categories = card.dataset.category.split(' ');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Resume Modal open/close/print
+    const resumeModal = document.getElementById('resumeModal');
+    document.getElementById('openResumeModalBtn').addEventListener('click', () => {
+      resumeModal.classList.remove('hidden');
+    });
+    document.getElementById('closeResumeModalBtn').addEventListener('click', () => {
+      resumeModal.classList.add('hidden');
+    });
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) resumeModal.classList.add('hidden');
+    });
+    document.getElementById('printResumeBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Toast notification helper
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimer;
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Contact form validation & submission
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Please fill in all fields before sending.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid email address.');
+        return;
+      }
+      e.target.reset();
+      showToast('Thank you! Your message has been sent.');
+    });
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Active navigation link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 130) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active', 'text-white');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active', 'text-white');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
